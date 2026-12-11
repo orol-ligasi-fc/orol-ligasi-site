@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O‘ROL QISHLOQ FC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#07130e;
+ color:white;
+}
+header{
+ background:#10251a;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #20c66b;
+}
+.logo{font-size:34px;font-weight:900;color:#25d477}
+header p{color:#a9c5b3}
+.hero{
+ text-align:center;
+ padding:65px 20px;
+ background:linear-gradient(145deg,#153d27,#07130e);
+}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero span{color:#28d477}
+.hero p{color:#c0d5c6;line-height:1.6}
+.btn{
+ display:inline-block;
+ background:#20c66b;
+ color:#06140b;
+ padding:14px 25px;
+ border:0;border-radius:9px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+section{padding:35px 18px;max-width:650px;margin:auto}
+h2{color:#2cdb7b;text-align:center}
+.card{
+ background:#10251a;
+ border:1px solid #28543a;
+ border-radius:14px;
+ padding:22px;
+ margin-top:20px;
+}
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0 17px;
+ border:1px solid #42664e;
+ border-radius:8px;
+ background:#07130e;
+ color:white;
+ font-size:16px;
+}
+label{color:#c5ddcc}
+button{font-size:16px;width:100%}
+.info{text-align:center;color:#b6cbbd;line-height:1.7}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#10251a;
+ color:#9ab6a2;
+ margin-top:35px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚽ O‘ROL QISHLOQ FC</div>
+ <p>Futbol — birlik va g‘alaba!</p>
+</header>
+
+<div class="hero">
+ <h1>O‘ROL QISHLOQ <span>FUTBOL LIGASI</span></h1>
+ <p>Professional futbol turniriga xush kelibsiz!<br>
+ Jamoangizni ro‘yxatdan o‘tkazing va g‘alaba sari intiling.</p>
+ <a href="#royxat" class="btn">JAMOANI RO‘YXATDAN O‘TKAZISH</a>
+</div>
+
+<section id="royxat">
+ <h2>JAMOANI RO‘YXATDAN O‘TKAZISH</h2>
+ <div class="card">
+  <form id="registerForm">
+   <label>Jamoa (guruh) nomi</label>
+   <input id="team" type="text"
+    placeholder="Masalan: O‘ROL YOSHLARI" required>
+
+   <label>Telefon raqami</label>
+   <input id="phone" type="tel"
+    placeholder="+998901234567" required>
+
+   <button class="btn" type="submit">
+    TELEGRAM ORQALI YUBORISH
+   </button>
+  </form>
+ </div>
+</section>
+
+<section>
+ <h2>TURNIR HAQIDA</h2>
+ <div class="card info">
+  <p>🏆 O‘ROL QISHLOQ FC</p>
+  <p>⚽ Qiziqarli futbol bahslari</p>
+  <p>🤝 Kuchli jamoalar va haqiqiy raqobat</p>
+  <p>🔥 G‘alaba sari birgalikda!</p>
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 O‘ROL QISHLOQ FC</p>
+ <p>Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const team=document.getElementById("team").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+
+ if(!team || !phone){
+  alert("Barcha joylarni to‘ldiring!");
+  return;
+ }
+
+ const message="⚽ O‘ROL QISHLOQ FC ro‘yxatdan o‘tish\nJamoa: "+team+"\nTelefon: "+phone;
+ const url="https://t.me/share/url?url="+
+ encodeURIComponent("https://t.me/OrolTurnir2026Bot")+
+ "&text="+encodeURIComponent(message);
+
+ window.open(url,"_blank");
+});
+</script>
+
+</body>
+</html>
